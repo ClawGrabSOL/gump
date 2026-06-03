@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>$GUMP &mdash; Hold a Memecoin, Own Real Gold</title>
+<meta name="description" content="Hold $10 of $GUMP. Earn virtual gold (XAU) every 2 minutes, distributed on-chain. Tracking the live spot price via OneGold. Funded by creator fees and the vault." />
+<meta name="theme-color" content="#0c0907" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+<link rel="icon" href="assets/favicon.ico" sizes="any" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+
+<meta property="og:title" content="$GUMP &mdash; Hold a Memecoin, Own Real Gold" />
+<meta property="og:description" content="Hold $10 of $GUMP. Earn virtual gold (XAU) every 2 minutes, distributed on-chain. Tracking the live spot price via OneGold." />
+<meta property="og:image" content="assets/logo.png" />
+<meta property="og:type" content="website" />
+</head>
+<body>
+
+  <!-- INTERACTIVE BACKGROUND -->
+  <div class="fx-bg" aria-hidden="true">
+    <div class="fx-grid"></div>
+    <div class="fx-spot" id="fxSpot"></div>
+    <canvas id="fxCanvas" class="fx-canvas"></canvas>
+  </div>
+
+  <!-- TOP STRIP -->
+  <div class="topstrip">
+    <div class="container topstrip-inner">
+      <span class="ts-item"><span class="ts-dot live"></span> Solana Mainnet</span>
+      <span class="ts-sep">·</span>
+      <span class="ts-item">Cycle: <strong>2 min</strong></span>
+      <span class="ts-sep">·</span>
+      <span class="ts-item">Min Hold: <strong>$10 USD</strong></span>
+      <span class="ts-sep">·</span>
+      <span class="ts-item">Basket: <strong>XAU (Spot Gold)</strong></span>
+      <span class="ts-sep">·</span>
+      <span class="ts-item ts-price">XAU/USD: <strong id="topSpot">&mdash;</strong></span>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="$GUMP">
+        <img class="brand-mark" src="assets/logo.png" alt="" />
+        <span class="brand-text">
+          <span class="brand-name">$GUMP</span>
+          <span class="brand-sub">memecoin gold</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav">
+        <a href="#overview">Overview</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#vault">The Vault</a>
+        <a href="#distributions">Distributions</a>
+        <a href="#docs">Docs</a>
+      </nav>
+
+      <div class="header-cta">
+        <button class="btn btn-ghost" id="copy-ca-btn" type="button">Copy CA</button>
+        <a class="btn btn-primary" href="https://pump.fun" target="_blank" rel="noopener">Buy $GUMP</a>
+      </div>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="nav-mobile" id="navMobile">
+      <a href="#overview">Overview</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#vault">The Vault</a>
+      <a href="#distributions">Distributions</a>
+      <a href="#docs">Docs</a>
+      <button class="btn btn-ghost" id="copy-ca-btn-m" type="button">Copy CA</button>
+      <a class="btn btn-primary" href="https://pump.fun" target="_blank" rel="noopener">Buy $GUMP</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="eyebrow">
+            <span class="dot"></span> Spot-Gold Tracker · Tokenized Distribution
+          </div>
+
+          <h1>
+            Hold <em>$10</em> of $GUMP.<br/>
+            Earn <em>real gold</em> every 2 min.
+          </h1>
+
+          <p class="hero-sub">
+            The first memecoin that distributes <strong>virtual gold</strong> to every holder. Every $GUMP wallet with at least $10 USD receives fractional XAU (spot gold) on-chain every two minutes, tracking the live price via OneGold. No staking. No claim portal. Just hold the bag.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="https://pump.fun" target="_blank" rel="noopener">Buy $GUMP on pump.fun</a>
+            <a class="btn btn-secondary btn-lg" href="#methodology">Read Methodology</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat reveal">
+              <div class="stat-label">Distribution Cycle</div>
+              <div class="stat-value">2:00</div>
+              <div class="stat-sub">minutes</div>
+            </div>
+            <div class="stat reveal">
+              <div class="stat-label">Eligibility</div>
+              <div class="stat-value">$10</div>
+              <div class="stat-sub">USD min hold</div>
+            </div>
+            <div class="stat reveal">
+              <div class="stat-label">Basket</div>
+              <div class="stat-value">XAU</div>
+              <div class="stat-sub">spot gold</div>
+            </div>
+            <div class="stat reveal">
+              <div class="stat-label">Custody</div>
+              <div class="stat-value">100%</div>
+              <div class="stat-sub">vaulted</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-right">
+          <span class="sticker sticker-1" aria-hidden="true">
+            <span class="sticker-arrow">↑</span>
+            live spot price
+          </span>
+
+          <div class="quote-card">
+            <div class="qc-head">
+              <div>
+                <div class="qc-eyebrow">$GUMP Index</div>
+                <div class="qc-name">Spot Gold Tracker</div>
+              </div>
+              <span class="qc-badge"><span class="qc-badge-dot"></span> LIVE</span>
+            </div>
+
+            <div class="qc-price">
+              <span class="qc-price-value" id="spotPrice">$2,387.42</span>
+              <span class="qc-price-change gain" id="spotChange">+12.04 (+0.51%)</span>
+            </div>
+
+            <div class="qc-spark" id="qcSpark">
+              <svg viewBox="0 0 320 80" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffc66b" stop-opacity="0.45"/>
+                    <stop offset="100%" stop-color="#ffc66b" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path id="sparkArea" d="" fill="url(#sparkFill)"/>
+                <path id="sparkLine" d="" fill="none" stroke="#f3c876" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+
+            <div class="qc-meta">
+              <div><span class="qc-meta-l">Per oz (XAU)</span><span class="qc-meta-v" id="metaOz">$2,387.42</span></div>
+              <div><span class="qc-meta-l">Per gram</span><span class="qc-meta-v" id="metaGram">$76.76</span></div>
+              <div><span class="qc-meta-l">Source</span><span class="qc-meta-v">OneGold spot</span></div>
+              <div><span class="qc-meta-l">Last update</span><span class="qc-meta-v" id="metaTime">&mdash;</span></div>
+            </div>
+
+            <div class="qc-divider"></div>
+
+            <div class="qc-ca">
+              <div class="qc-ca-label">Contract Address</div>
+              <code class="qc-ca-addr" id="ca-hero">GUMP1111111111111111111111111111111111111111</code>
+              <button class="qc-ca-copy" data-copy="GUMP1111111111111111111111111111111111111111">Copy</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Spot Gold</span><span class="marquee-dot"></span>
+        <span>XAU</span><span class="marquee-dot"></span>
+        <span>OneGold Vault</span><span class="marquee-dot"></span>
+        <span>Pyth Oracle</span><span class="marquee-dot"></span>
+        <span>Jupiter Routing</span><span class="marquee-dot"></span>
+        <span>PAXG Wrapper</span><span class="marquee-dot"></span>
+        <span>1 oz = 31.1g</span><span class="marquee-dot"></span>
+        <span>LBMA Spot</span><span class="marquee-dot"></span>
+        <span>On-Chain Settlement</span><span class="marquee-dot"></span>
+        <!-- duplicate for loop -->
+        <span>Spot Gold</span><span class="marquee-dot"></span>
+        <span>XAU</span><span class="marquee-dot"></span>
+        <span>OneGold Vault</span><span class="marquee-dot"></span>
+        <span>Pyth Oracle</span><span class="marquee-dot"></span>
+        <span>Jupiter Routing</span><span class="marquee-dot"></span>
+        <span>PAXG Wrapper</span><span class="marquee-dot"></span>
+        <span>1 oz = 31.1g</span><span class="marquee-dot"></span>
+        <span>LBMA Spot</span><span class="marquee-dot"></span>
+        <span>On-Chain Settlement</span><span class="marquee-dot"></span>
+      </div>
+    </section>
+
+    <!-- KEY FIGURES -->
+    <section class="kfbar">
+      <div class="container kfbar-grid">
+        <div class="kf"><div class="kf-l">YTD (Spot Gold)</div><div class="kf-v gain">+18.6%</div></div>
+        <div class="kf"><div class="kf-l">1Y Return</div><div class="kf-v gain">+24.2%</div></div>
+        <div class="kf"><div class="kf-l">10Y Annualized</div><div class="kf-v gain">+9.4%</div></div>
+        <div class="kf"><div class="kf-l">Vault Backing</div><div class="kf-v">1:1 oz</div></div>
+        <div class="kf"><div class="kf-l">Holders</div><div class="kf-v" id="kfHolders">&mdash;</div></div>
+        <div class="kf"><div class="kf-l">Distributed (24h)</div><div class="kf-v" id="kfDistributed">&mdash;</div></div>
+      </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="section" id="overview">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Overview</div>
+          <h2>A memecoin that pays out in gold.</h2>
+          <p class="lede">
+            $GUMP is a Solana SPL token engineered around a single idea. Hold the bag, get gold. Every wallet above the $10 USD threshold receives a proportional share of the cycle's gold distribution &mdash; tokenized fractional XAU exposure tracked to the live spot price via OneGold. Two minutes. No staking. No claim. No friction.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-num">01</div>
+            <h3>Spot-price tracking</h3>
+            <p>The vault mirrors the XAU/USD spot price, refreshed each cycle through Pyth and reconciled against OneGold's live feed.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-num">02</div>
+            <h3>On-chain distribution</h3>
+            <p>Creator fees and vault inflows pool together, swap into gold-backed wrappers, and disperse pro-rata every two minutes. Every transfer is a verifiable Solana transaction.</p>
+          </article>
+          <article class="card reveal">
+            <div class="card-num">03</div>
+            <h3>No friction</h3>
+            <p>Hold at least $10 of $GUMP at the time of snapshot. Receive your share. No staking contracts, no claim windows, no KYC. Just hold.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section class="section section-alt" id="methodology">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Methodology</div>
+          <h2>How the gold gets into your wallet.</h2>
+          <p class="lede">A deterministic, on-chain cycle that runs every 120 seconds.</p>
+        </div>
+
+        <div class="method-table">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:64px">Step</th>
+                <th>Stage</th>
+                <th>Description</th>
+                <th>Settlement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="step-num">1</span></td>
+                <td><strong>Fee claim</strong></td>
+                <td>Creator fees accrued on pump.fun are claimed each cycle and routed to the vault.</td>
+                <td>pump.fun program</td>
+              </tr>
+              <tr>
+                <td><span class="step-num">2</span></td>
+                <td><strong>Spot read</strong></td>
+                <td>XAU/USD spot price pulled from Pyth and reconciled against the OneGold live feed.</td>
+                <td>Pyth · OneGold</td>
+              </tr>
+              <tr>
+                <td><span class="step-num">3</span></td>
+                <td><strong>Budget aggregation</strong></td>
+                <td>Claimed fees combine with vault liquidity to form the distribution budget (USDC).</td>
+                <td>Vault PDA</td>
+              </tr>
+              <tr>
+                <td><span class="step-num">4</span></td>
+                <td><strong>Gold acquisition</strong></td>
+                <td>Budget is swapped into tokenized gold (PAXG / vaulted XAU wrapper) via Jupiter routing.</td>
+                <td>Jupiter · PAXG</td>
+              </tr>
+              <tr>
+                <td><span class="step-num">5</span></td>
+                <td><strong>Holder snapshot</strong></td>
+                <td>Indexer fetches all $GUMP holders. Wallets below the $10 USD threshold and program-owned wallets (burn, LP) are filtered out.</td>
+                <td>Solana RPC + Pyth</td>
+              </tr>
+              <tr>
+                <td><span class="step-num">6</span></td>
+                <td><strong>Pro-rata distribution</strong></td>
+                <td>Acquired gold tokens are split proportionally by $GUMP balance and transferred to eligible wallets.</td>
+                <td>SPL Token Program</td>
+              </tr>
+              <tr>
+                <td><span class="step-num">7</span></td>
+                <td><strong>Verification</strong></td>
+                <td>All transactions emit standard SPL transfer events, independently verifiable on Solscan.</td>
+                <td>Solana ledger</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="method-notes">
+          <div class="note"><div class="note-l">Rebalance frequency</div><div class="note-v">Every 120 seconds</div></div>
+          <div class="note"><div class="note-l">Eligibility threshold</div><div class="note-v">$10.00 USD equivalent</div></div>
+          <div class="note"><div class="note-l">Price oracle</div><div class="note-v">Pyth · OneGold spot</div></div>
+          <div class="note"><div class="note-l">Wrapper standard</div><div class="note-v">PAXG (LBMA-vaulted gold)</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VAULT / WHAT'S INSIDE -->
+    <section class="section" id="vault">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">The Vault</div>
+          <h2>What's actually in the bag.</h2>
+          <p class="lede">
+            Every distributed gold token represents fractional ownership of physical gold sitting in an LBMA-accredited vault. Same spot price OneGold quotes on its live ticker, settled on-chain through tokenized gold wrappers.
+          </p>
+        </div>
+
+        <div class="vault-grid">
+          <article class="vault-card reveal">
+            <div class="vault-emoji" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="10" y="20" width="44" height="30" rx="2"/>
+                <path d="M16 20l4-8h24l4 8"/>
+                <line x1="22" y1="30" x2="42" y2="30"/>
+                <line x1="22" y1="36" x2="42" y2="36"/>
+                <line x1="22" y1="42" x2="42" y2="42"/>
+              </svg>
+            </div>
+            <h3>Physical Gold <span class="ticker">XAU</span></h3>
+            <p>LBMA Good Delivery bars, vaulted in Brink's facilities. 1:1 backed, fully audited.</p>
+            <div class="vault-foot">
+              <span class="vf-l">Spot price</span>
+              <span class="vf-v gold" id="cardSpot">$2,387.42</span>
+            </div>
+          </article>
+
+          <article class="vault-card reveal">
+            <div class="vault-emoji" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="32" cy="32" r="22"/>
+                <path d="M22 32c0-6 4-10 10-10s10 4 10 10-4 10-10 10"/>
+                <line x1="32" y1="14" x2="32" y2="22"/>
+                <line x1="32" y1="42" x2="32" y2="50"/>
+              </svg>
+            </div>
+            <h3>PAXG Wrapper <span class="ticker">PAXG</span></h3>
+            <p>ERC-20 / SPL-bridged token. Each unit redeemable for 1 troy ounce of LBMA-vaulted gold.</p>
+            <div class="vault-foot">
+              <span class="vf-l">Wrapper ratio</span>
+              <span class="vf-v">1 PAXG = 1 oz</span>
+            </div>
+          </article>
+
+          <article class="vault-card reveal">
+            <div class="vault-emoji" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 24l20-12 20 12v18l-20 12-20-12z"/>
+                <line x1="12" y1="24" x2="32" y2="36"/>
+                <line x1="52" y1="24" x2="32" y2="36"/>
+                <line x1="32" y1="36" x2="32" y2="54"/>
+              </svg>
+            </div>
+            <h3>Vault Custody <span class="ticker">VAULT</span></h3>
+            <p>OneGold-style vaulted custody model. Fully insured, audited monthly, redeemable for physical delivery.</p>
+            <div class="vault-foot">
+              <span class="vf-l">Backing</span>
+              <span class="vf-v">100% allocated</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="basket-foot">Distributed pro-rata. Real tokenized gold. On-chain swaps.</p>
+      </div>
+    </section>
+
+    <!-- LIVE DISTRIBUTIONS -->
+    <section class="section section-alt" id="distributions">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Live Feed</div>
+          <h2>On-chain gold distributions.</h2>
+          <p class="lede">Every two minutes the protocol publishes a new distribution. Settled on Solana mainnet, verifiable on Solscan.</p>
+        </div>
+
+        <div class="dist-card">
+          <div class="dist-head">
+            <div>
+              <div class="dist-eyebrow">Next cycle</div>
+              <div class="dist-counter" id="cycleCounter">--:--</div>
+            </div>
+            <div class="dist-meta">
+              <div><span class="dist-meta-l">Last cycle</span><span class="dist-meta-v" id="distLast">just now</span></div>
+              <div><span class="dist-meta-l">Cycle budget</span><span class="dist-meta-v" id="distBudget">$0.00</span></div>
+              <div><span class="dist-meta-l">Recipients</span><span class="dist-meta-v" id="distRecipients">0</span></div>
+            </div>
+          </div>
+
+          <table class="dist-table">
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Wallet</th>
+                <th>Asset</th>
+                <th style="text-align:right">Amount</th>
+                <th>Tx</th>
+              </tr>
+            </thead>
+            <tbody id="distRows">
+              <tr class="muted"><td colspan="5" style="text-align:center;padding:24px 12px">Awaiting next cycle…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELIGIBILITY -->
+    <section class="section" id="eligibility">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Eligibility</div>
+          <h2>Hold $10. Receive the gold.</h2>
+          <p class="lede">Eligibility is determined by an on-chain snapshot taken every two minutes. Wallets meeting the threshold at snapshot time receive a proportional share.</p>
+        </div>
+
+        <div class="elig-grid">
+          <div class="elig reveal">
+            <div class="elig-letter">A</div>
+            <h3>Hold at least $10 of $GUMP</h3>
+            <p>Eligibility is recalculated each cycle using Pyth oracle pricing. Wallets that fall below the threshold are skipped for that cycle and resume on the next qualifying snapshot.</p>
+          </div>
+          <div class="elig reveal">
+            <div class="elig-letter">B</div>
+            <h3>No staking. No claiming.</h3>
+            <p>Gold lands directly in the wallet holding $GUMP. There is no escrow, no claim portal, and no time-locked custody.</p>
+          </div>
+          <div class="elig reveal">
+            <div class="elig-letter">C</div>
+            <h3>Verify every transfer on-chain.</h3>
+            <p>Each distribution emits a standard SPL Token transfer event. Every event is independently auditable on <a href="https://solscan.io" target="_blank" rel="noopener">Solscan</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCS -->
+    <section class="section section-alt" id="docs">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Documentation</div>
+          <h2>The fine print, in plain English.</h2>
+        </div>
+
+        <div class="docs-grid">
+          <div class="doc">
+            <h3>1. What is $GUMP?</h3>
+            <p>$GUMP &mdash; <em>Gold Under Memecoin Protocol</em> &mdash; is a Solana SPL token that distributes tokenized gold (XAU) to every holder automatically. Hold at least $10 USD worth and receive a proportional share of the cycle's gold acquisition every two minutes. Funded by creator fees and the vault. Tracks the spot price via OneGold. Fully on-chain.</p>
+          </div>
+
+          <div class="doc">
+            <h3>2. The loop</h3>
+            <ul>
+              <li><strong>Claim</strong> — Creator fees claimed from pump.fun each cycle.</li>
+              <li><strong>Read</strong> — XAU/USD spot price read from Pyth + OneGold reference.</li>
+              <li><strong>Budget</strong> — Fees plus vault inflows combined into the swap budget.</li>
+              <li><strong>Swap</strong> — Routed into tokenized gold (PAXG / XAU wrapper) via Jupiter.</li>
+              <li><strong>Snapshot</strong> — All $GUMP holders fetched; wallets below $10 filtered out.</li>
+              <li><strong>Distribute</strong> — Gold tokens sent to every eligible holder, pro-rata.</li>
+              <li><strong>Repeat</strong> — Every 120 seconds.</li>
+            </ul>
+          </div>
+
+          <div class="doc">
+            <h3>3. The basket</h3>
+            <p>One asset: <strong>XAU</strong> (spot gold), settled through PAXG &mdash; an LBMA Good Delivery vaulted gold wrapper. Each PAXG represents one troy ounce of physical gold sitting in audited Brink's vaults. Reference price tracked against OneGold's live feed.</p>
+          </div>
+
+          <div class="doc">
+            <h3>4. Eligibility</h3>
+            <p>Hold at least <strong>$10 USD</strong> equivalent of $GUMP at the time of each cycle's snapshot. No lockup, no staking, no claim process. Burn wallets, LP, and program-owned accounts are excluded.</p>
+          </div>
+
+          <div class="doc">
+            <h3>5. Verification</h3>
+            <p>Every distribution is a standard Solana SPL Token transfer. Watch the live feed above, or verify any individual transfer on <a href="https://solscan.io" target="_blank" rel="noopener">Solscan</a>.</p>
+          </div>
+
+          <div class="doc">
+            <h3>6. Risk disclosure</h3>
+            <p>$GUMP is a memecoin. Tokenized gold wrappers (PAXG and similar) carry counterparty and regulatory risk from their issuers. Spot gold prices fluctuate. Past performance is not indicative of future results. Do your own research.</p>
+          </div>
+        </div>
+
+        <div class="ca-pill">
+          <span class="ca-pill-label">$GUMP Contract Address</span>
+          <code class="ca-pill-addr" id="ca-docs">GUMP1111111111111111111111111111111111111111</code>
+          <button class="ca-pill-copy" data-copy="GUMP1111111111111111111111111111111111111111">Copy</button>
+          <a class="ca-pill-link" href="https://solscan.io" target="_blank" rel="noopener">View on Solscan →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="section final-cta">
+      <div class="container cta-inner">
+        <div class="eyebrow gold-eyebrow">Get Started</div>
+        <h2>Memecoins are evolving. Hold $GUMP. Own gold.</h2>
+        <p>The first memecoin that puts real, vaulted gold in your wallet. Every two minutes, on-chain.</p>
+        <div class="cta-buttons">
+          <a class="btn btn-primary btn-lg" href="https://pump.fun" target="_blank" rel="noopener">Buy $GUMP</a>
+          <a class="btn btn-secondary btn-lg" href="#methodology">Read Methodology</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="$GUMP">
+          <img class="brand-mark" src="assets/logo.png" alt="" />
+          <span class="brand-text">
+            <span class="brand-name">$GUMP</span>
+            <span class="brand-sub">memecoin gold</span>
+          </span>
+        </a>
+        <p class="footer-tag">Gold-tracking memecoin. Solana mainnet.</p>
+        <div class="footer-social">
+          <a class="social" href="https://x.com/gumpdotfun" target="_blank" rel="noopener" title="@gumpdotfun on X">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            @gumpdotfun
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-cols">
+        <div>
+          <div class="footer-head">Protocol</div>
+          <a href="#overview">Overview</a>
+          <a href="#methodology">Methodology</a>
+          <a href="#vault">The Vault</a>
+        </div>
+        <div>
+          <div class="footer-head">Resources</div>
+          <a href="https://solscan.io" target="_blank" rel="noopener">Solscan</a>
+          <a href="https://pump.fun" target="_blank" rel="noopener">pump.fun</a>
+          <a href="https://www.onegold.com/live-gold-price" target="_blank" rel="noopener">OneGold spot</a>
+        </div>
+        <div>
+          <div class="footer-head">Disclosures</div>
+          <span>Memecoin. Not financial advice.</span>
+          <span>Tokenized gold carries issuer risk.</span>
+          <span>Past performance ≠ future results.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© <span id="year">2026</span> $GUMP. Not affiliated with OneGold, Paxos, or the LBMA. "XAU" refers to the spot-gold ticker.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="copyToast" class="copy-toast">Copied to clipboard</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,40 +1,4 @@
 (function () {
-  const CA = 'GUMP1111111111111111111111111111111111111111';
-
-  // ---- toast ----
-  const toast = document.getElementById('copyToast');
-  let toastT;
-  function showToast(msg){
-    if (!toast) return;
-    toast.textContent = msg;
-    toast.classList.add('show');
-    clearTimeout(toastT);
-    toastT = setTimeout(() => toast.classList.remove('show'), 1600);
-  }
-  function copyText(text){
-    if (navigator.clipboard && window.isSecureContext !== false){
-      navigator.clipboard.writeText(text).then(
-        () => showToast('Copied to clipboard'),
-        () => fallback(text)
-      );
-    } else fallback(text);
-  }
-  function fallback(text){
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); showToast('Copied to clipboard'); }
-    catch { showToast('Copy failed'); }
-    document.body.removeChild(ta);
-  }
-  ['copy-ca-btn','copy-ca-btn-m'].forEach(id => {
-    const b = document.getElementById(id);
-    if (b) b.addEventListener('click', () => copyText(CA));
-  });
-  document.querySelectorAll('[data-copy]').forEach(btn => {
-    btn.addEventListener('click', () => copyText(btn.dataset.copy || CA));
-  });
-
   // ---- mobile nav ----
   const toggle = document.getElementById('navToggle');
   const mobile = document.getElementById('navMobile');
